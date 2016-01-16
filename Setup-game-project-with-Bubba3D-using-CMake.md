@@ -43,8 +43,8 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/build")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DGLEW_STATIC")
 
-echo "add_subdirectory(Bubba-3D)"
-echo "add_subdirectory(src)"
+add_subdirectory(Bubba-3D)
+add_subdirectory(src)
 ```
 
 Make the setup commit.

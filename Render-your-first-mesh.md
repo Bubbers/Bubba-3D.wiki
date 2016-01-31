@@ -73,7 +73,7 @@ loadRWing()
                                             // references are from the project root
 
   rWing = new GameObject(rWingMesh, Player);
-  rWing->move(make_translation(make_vector(0.0f, 0.0f, 0.0f)));
+  rWing->setLocation(make_vector(0.0f, 0.0f, 0.0f));
   rWing->addRenderComponent(new StandardRenderer(rWingMesh, rWing, standardShader));
 
   /* Add the rWing to the scene */

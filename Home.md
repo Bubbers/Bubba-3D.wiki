@@ -4,6 +4,7 @@ Welcome to the Bubba-3D wiki!
 Getting started using Bubba-3D
 ---------------
 1. [Setup game project with Bubba3D using CMake (Linux Debian)](Setup-game-project-with-Bubba3D-using-CMake)
+2. [Render your first mesh](Render your first mesh)
 
 
 Contributing and extending Bubba-3D

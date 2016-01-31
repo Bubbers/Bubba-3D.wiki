@@ -23,6 +23,7 @@ Specify the version of Bubba-3D you want to use (not necessary if you want the l
 ```bash
 cd Bubba-3D
 git checkout <desired commit/branch from the Bubba-3D repository>
+make install
 cd ..
 ```
 

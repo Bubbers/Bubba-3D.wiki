@@ -1,5 +1,3 @@
-Render window
--------------
 We begin with setting up a base structure with main method
 and some includes that we are going to use.
 ```cpp

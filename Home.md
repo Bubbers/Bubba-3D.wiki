@@ -9,3 +9,7 @@ Getting started using Bubba-3D
 Contributing and extending Bubba-3D
 -----------------------------------
 1. [Using and extending test suite](Using and extending test suite)
+
+Input and Controls
+--------------------
+1 [Handling user input](Handling user input)

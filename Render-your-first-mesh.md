@@ -19,7 +19,8 @@ int main(int argc, char *argv[])
   /* Defining the initial size of the window */
   renderer = new Renderer(SCREEN_WIDTH, SCREEN_HEIGHT);
 
-  /* Setting what method to call for updating the game and how many fps we want to run in*/
+  /* Setting what method to call for updating
+     the game and how many fps we want to run in*/
   renderer->setIdleMethod(idle, 60);
 
   /* Setting what method to call for rendering */
@@ -47,10 +48,11 @@ float camera_phi = (float) (M_PI / 2.6f);
 float camera_r = 30.0f;
 float camera_target_altitude = 5.2f;
 
-camera = new PerspectiveCamera(sphericalToCartesian(camera_theta, camera_phi, camera_r),
-                               make_vector(0.0f, camera_target_altitude, 0.0f),
-                               UP_VECTOR, 45, float(SCREEN_WIDTH) / float(SCREEN_HEIGHT),
-                               0.1f, 50000.0f);
+camera = new PerspectiveCamera(
+               sphericalToCartesian(camera_theta, camera_phi, camera_r),
+               make_vector(0.0f, camera_target_altitude, 0.0f),
+               UP_VECTOR, 45, float(SCREEN_WIDTH) / float(SCREEN_HEIGHT),
+               0.1f, 50000.0f);
 }
 ```
 
@@ -67,7 +69,9 @@ loadRWing()
                                                 UNIFORM_BUFFER_OBJECT_MATRICES_INDEX);
 
   /* Load rWing mesh and attach it to the rWing GameObject */
-  Mesh *rWingMesh = ResourceManager::loadAndFetchMesh("../scenes/rWing.obj");  // references are from the project root
+  Mesh *rWingMesh = ResourceManager::loadAndFetchMesh("../scenes/rWing.obj"); 
+                                            // references are from the project root
+
   rWing = new GameObject(rWingMesh, Player);
   rWing->move(make_translation(make_vector(0.0f, 0.0f, 0.0f)));
   rWing->addRenderComponent(new StandardRenderer(rWingMesh, rWing, standardShader));
@@ -78,7 +82,9 @@ loadRWing()
 ```
 
 Finally, we define the idle and display methods.
-In the idle method we calculate how long it has been since last frame.
+The idle method is were all the dynamic code in the game gets updated
+and the display method is were we draw everything to screen.
+
 ```cpp
 float timeAtLastDraw = 0.0f;
 sf::Clock timeSinceStart;
@@ -89,12 +95,12 @@ void idle( int )
   float elapsedTime = now - timeAtLastDraw;
   timeAtLastDraw = now;
 
-  /* Make you want a dynamic camera, add code that update the state of the camera here */
+  /* Make you want a dynamic camera, 
+     add code that update the state of the camera here */
 }
 
 void display()
 {
-  /* Simple rendering of the scene */
   renderer->drawScene(camera, &scene, timeAtLastDraw);
 }
 ```

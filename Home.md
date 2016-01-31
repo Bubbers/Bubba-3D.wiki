@@ -12,4 +12,4 @@ Contributing and extending Bubba-3D
 
 Input and Controls
 --------------------
-1 [Handling user input](Handling user input)
+1. [Handling user input](Handling user input)

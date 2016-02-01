@@ -72,7 +72,7 @@ loadRWing()
   Mesh *rWingMesh = ResourceManager::loadAndFetchMesh("../scenes/rWing.obj"); 
                                             // references are from the project root
 
-  rWing = new GameObject(rWingMesh, Player);
+  rWing = new GameObject(rWingMesh);
   rWing->setLocation(make_vector(0.0f, 0.0f, 0.0f));
   rWing->addRenderComponent(new StandardRenderer(rWingMesh, rWing, standardShader));
 

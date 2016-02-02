@@ -21,7 +21,7 @@ int main(int argc, char *argv[])
 
   /* Setting what method to call for updating
      the game and how many fps we want to run in*/
-  renderer->setIdleMethod(idle, 60);
+  renderer->setIdleMethod(idle);
 
   /* Setting what method to call for rendering */
   renderer->setDisplayMethod(display);
@@ -30,7 +30,7 @@ int main(int argc, char *argv[])
 
   setupCamera();
 
-  renderer->start();
+  renderer->start(60);
   return 0;
 }
 ```
@@ -70,7 +70,7 @@ loadRWing()
 
   /* Load rWing mesh and attach it to the rWing GameObject */
   Mesh *rWingMesh = ResourceManager::loadAndFetchMesh("../scenes/rWing.obj"); 
-                                            // references are from the project root
+                                            // references are from the the build folder
 
   rWing = new GameObject(rWingMesh);
   rWing->setLocation(make_vector(0.0f, 0.0f, 0.0f));
@@ -86,21 +86,16 @@ The idle method is were all the dynamic code in the game gets updated
 and the display method is were we draw everything to screen.
 
 ```cpp
-float timeAtLastDraw = 0.0f;
-sf::Clock timeSinceStart;
 
-void idle( int )
+void idle(float timeSinceStart,float timeSinceLastCall)
 {
-  float now = timeSinceStart.getElapsedTime().asSeconds();
-  float elapsedTime = now - timeAtLastDraw;
-  timeAtLastDraw = now;
 
   /* Make you want a dynamic camera, 
      add code that update the state of the camera here */
 }
 
-void display()
+void display(float timeSinceStart,float timeSinceLastCall)
 {
-  renderer->drawScene(camera, &scene, timeAtLastDraw);
+  renderer->drawScene(camera, &scene, timeSinceStart);
 }
 ```

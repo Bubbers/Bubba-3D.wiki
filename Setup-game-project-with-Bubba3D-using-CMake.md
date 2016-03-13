@@ -60,7 +60,8 @@ add_executable(${EXECUTABLE_NAME} ${GAME_SOURCE_FILES})
 target_link_libraries(${EXECUTABLE_NAME} LINK_PUBLIC Bubba3D)
 ```
 
-Keep in mind that this is a rather simple cmake setup.
+Keep in mind that this is a rather simple cmake setup that works only
+because the _awesome bubba game project_ is quite small at the moment.
 It is advised to have a cmake file in each directory in the src folder
 which adds the cpp files in that directory to _GAME_SOURCE_FILES_.
 Otherwise, the cmake file will get quite messy as the project grows.

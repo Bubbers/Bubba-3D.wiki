@@ -45,7 +45,12 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DGLEW_STATIC")
 
 add_subdirectory(Bubba-3D)
-add_subdirectory(src)
+
+set(GAME_SOURCE_FILES src/main.cpp)
+set(EXECUTABLE_NAME AwesomeBubbaGame)
+add_executable(${EXECUTABLE_NAME} ${GAME_SOURCE_FILES})
+
+target_link_libraries(${EXECUTABLE_NAME} LINK_PUBLIC Bubba3D)
 ```
 
 Make the setup commit.

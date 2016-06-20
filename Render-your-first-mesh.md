@@ -75,7 +75,7 @@ int main(int argc, char *argv[]) {
   Logger::addLogHandler(new StdOutLogHandler());
   Logger::setLogLevel(LogLevel::DEBUG);
 
-  Window* win = new Window(SCREEN_WIDTH, SCREEN_HEIGHT, "Bubba Rogue Fort");
+  Window* win = new Window(SCREEN_WIDTH, SCREEN_HEIGHT, "Awesome Bubba-3D Game");
 
   win->setResizeMethod(resize);
   win->setIdleMethod(idle);

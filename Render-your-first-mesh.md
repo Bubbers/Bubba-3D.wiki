@@ -17,10 +17,10 @@ and some includes that we are going to use.
 Renderer *renderer;
 const int SCREEN_WIDTH = 640;
 const int SCREEN_HEIGHT = 480;
-´´´
+```
 
 Setup of game camera
-´´´cpp
+```cpp
 Camera *camera;
 static const float3 UP_VECTOR = make_vector(0.0f, 1.0f, 0.0f);
 
@@ -31,10 +31,10 @@ void setupCamera() {
                UP_VECTOR, 45, float(SCREEN_WIDTH) / float(SCREEN_HEIGHT),
                0.1f, 50000.0f);
 }
-´´´
+```
 
 Loading a player mesh
-´´´cpp
+```cpp
 GameObject *player;
 Scene scene;
 
@@ -57,9 +57,9 @@ void loadMeshes() {
   /* Add the player to the scene */
   scene.addShadowCaster(player);
 }
-´´´
+```
 Main and loop methods
-´´´cpp
+```cpp
 void idle(float timeSinceStart,float timeSinceLastCall) {
 }
 

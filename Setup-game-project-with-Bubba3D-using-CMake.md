@@ -29,12 +29,12 @@ Create the project structure.
 ```bash
 mkdir src
 touch src/main.cpp
-echo "int main( int argc, char *argv[] ) { return 0 }" >> src/main.cpp
+echo "int main( int argc, char *argv[] ) { return 0; }" >> src/main.cpp
 ```
 
 Create a CMakeLists.txt file for the game with the following.
 ```CMake
-cmake_minimum_required(<cmake version>)
+cmake_minimum_required(VERSION 3.0)
 PROJECT(<awesome-bubba-game>)
 
 # Set flags

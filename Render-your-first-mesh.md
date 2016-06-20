@@ -7,90 +7,88 @@ and some includes that we are going to use.
 #include <StandardRenderer.h>
 #include <Scene.h>
 #include <GameObject.h>
+#include <StdOutLogHandler.h>
+#include "ShaderProgram.h"
+#include "Window.h"
 #include "Renderer.h"
 #include "ResourceManager.h"
+#include "constants.h"
 
 Renderer *renderer;
 const int SCREEN_WIDTH = 640;
 const int SCREEN_HEIGHT = 480;
+´´´
 
-int main(int argc, char *argv[])
-{
-  /* Defining the initial size of the window */
-  renderer = new Renderer(SCREEN_WIDTH, SCREEN_HEIGHT);
-
-  /* Setting what method to call for updating
-     the game and how many fps we want to run in*/
-  renderer->setIdleMethod(idle);
-
-  /* Setting what method to call for rendering */
-  renderer->setDisplayMethod(display);
-
-  loadRWing();
-
-  setupCamera();
-
-  renderer->start(60);
-  return 0;
-}
-```
-
-Next we define the method for setting up the camera.
-This setup will statically look down from above.
-```cpp
+Setup of game camera
+´´´cpp
 Camera *camera;
 static const float3 UP_VECTOR = make_vector(0.0f, 1.0f, 0.0f);
 
 void setupCamera() {
-  float camera_theta = (float) (M_PI / 1.0f);
-  float camera_phi = (float) (M_PI / 2.6f);
-  float camera_r = 30.0f;
-  float camera_target_altitude = 5.2f;
-
   camera = new PerspectiveCamera(
-               sphericalToCartesian(camera_theta, camera_phi, camera_r),
-               make_vector(0.0f, camera_target_altitude, 0.0f),
+               make_vector(10.0f, 10.0f, 10.0f),
+               make_vector(0.0f, 0.0f, 0.0f),
                UP_VECTOR, 45, float(SCREEN_WIDTH) / float(SCREEN_HEIGHT),
                0.1f, 50000.0f);
 }
-```
+´´´
 
-Now it is finally time to load some meshes and mess around with Game Objects.
-```cpp
-GameObject *rWing;
+Loading a player mesh
+´´´cpp
+GameObject *player;
 Scene scene;
 
-void loadRWing() {
+void loadMeshes() {
   /* Shader setup done once for all meshes that use it */
-  Shader* standardShader = ResourceManager::getShader(SIMPLE_SHADER_NAME);
+  ShaderProgram* standardShader = ResourceManager::getShader(SIMPLE_SHADER_NAME);
   standardShader->setUniformBufferObjectBinding(UNIFORM_BUFFER_OBJECT_MATRICES_NAME,
                                                 UNIFORM_BUFFER_OBJECT_MATRICES_INDEX);
 
-  /* Load rWing mesh and attach it to the rWing GameObject */
-  Mesh *rWingMesh = ResourceManager::loadAndFetchMesh("../scenes/rWing.obj"); 
+  /* Load player mesh and attach it to the player GameObject */
+  Mesh *playerMesh = ResourceManager::loadAndFetchMesh("../meshes/player.obj");
                                             // references are from the the build folder
 
-  rWing = new GameObject(rWingMesh);
-  rWing->setLocation(make_vector(0.0f, 0.0f, 0.0f));
-  rWing->addRenderComponent(new StandardRenderer(rWingMesh, rWing, standardShader));
+  player = new GameObject(playerMesh);
+  player->setLocation(make_vector(0.0f, 0.0f, 0.0f));
+  StandardRenderer* stdrenderer = new StandardRenderer(playerMesh, player, standardShader);
+  player->addRenderComponent(stdrenderer);
+  player->setDynamic(true);
 
-  /* Add the rWing to the scene */
-  scene.shadowCasters.push_back(rWing);
+  /* Add the player to the scene */
+  scene.addShadowCaster(player);
 }
-```
-
-Finally, we define the idle and display methods.
-The idle method is were all the dynamic code in the game gets updated
-and the display method is were we draw everything to screen.
-
-```cpp
-
+´´´
+Main and loop methods
+´´´cpp
 void idle(float timeSinceStart,float timeSinceLastCall) {
-  /* Make you want a dynamic camera, 
-     add code that update the state of the camera here */
 }
 
 void display(float timeSinceStart,float timeSinceLastCall) {
   renderer->drawScene(camera, &scene, timeSinceStart);
+}
+
+void resize(int newWidth, int newHeight) {
+    renderer->resize(newWidth, newHeight);
+}
+
+int main(int argc, char *argv[]) {
+  Logger::addLogHandler(new StdOutLogHandler());
+  Logger::setLogLevel(LogLevel::DEBUG);
+
+  Window* win = new Window(SCREEN_WIDTH, SCREEN_HEIGHT, "Bubba Rogue Fort");
+
+  win->setResizeMethod(resize);
+  win->setIdleMethod(idle);
+  win->setDisplayMethod(display);
+
+  renderer = new Renderer();
+  renderer->initRenderer(SCREEN_WIDTH, SCREEN_HEIGHT);
+
+  loadMeshes();
+  setupCamera();
+
+  win->start(60);
+
+  return 0;
 }
 ```

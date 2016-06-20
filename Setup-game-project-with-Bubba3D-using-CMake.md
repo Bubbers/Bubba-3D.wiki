@@ -15,8 +15,6 @@ git init
 Import Bubba-3D into the repository.
 ```bash
 git submodule add git@github.com:Bubbers/Bubba-3D
-git submodule init
-git submodule update
 ```
 
 Specify the version of Bubba-3D you want to use (not necessary if you want the latest version from commit).

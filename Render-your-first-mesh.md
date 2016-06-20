@@ -41,14 +41,13 @@ This setup will statically look down from above.
 Camera *camera;
 static const float3 UP_VECTOR = make_vector(0.0f, 1.0f, 0.0f);
 
-void setupCamera()
-{
-float camera_theta = (float) (M_PI / 1.0f);
-float camera_phi = (float) (M_PI / 2.6f);
-float camera_r = 30.0f;
-float camera_target_altitude = 5.2f;
+void setupCamera() {
+  float camera_theta = (float) (M_PI / 1.0f);
+  float camera_phi = (float) (M_PI / 2.6f);
+  float camera_r = 30.0f;
+  float camera_target_altitude = 5.2f;
 
-camera = new PerspectiveCamera(
+  camera = new PerspectiveCamera(
                sphericalToCartesian(camera_theta, camera_phi, camera_r),
                make_vector(0.0f, camera_target_altitude, 0.0f),
                UP_VECTOR, 45, float(SCREEN_WIDTH) / float(SCREEN_HEIGHT),
@@ -61,8 +60,7 @@ Now it is finally time to load some meshes and mess around with Game Objects.
 GameObject *rWing;
 Scene scene;
 
-loadRWing()
-{
+void loadRWing() {
   /* Shader setup done once for all meshes that use it */
   Shader* standardShader = ResourceManager::getShader(SIMPLE_SHADER_NAME);
   standardShader->setUniformBufferObjectBinding(UNIFORM_BUFFER_OBJECT_MATRICES_NAME,
@@ -87,15 +85,12 @@ and the display method is were we draw everything to screen.
 
 ```cpp
 
-void idle(float timeSinceStart,float timeSinceLastCall)
-{
-
+void idle(float timeSinceStart,float timeSinceLastCall) {
   /* Make you want a dynamic camera, 
      add code that update the state of the camera here */
 }
 
-void display(float timeSinceStart,float timeSinceLastCall)
-{
+void display(float timeSinceStart,float timeSinceLastCall) {
   renderer->drawScene(camera, &scene, timeSinceStart);
 }
 ```

@@ -66,6 +66,6 @@ Otherwise, the cmake file will get quite messy as the project grows.
 
 Make the setup commit.
 ```bash
-git add -p
+git add CMakeLists.txt src
 git commit -m "Setup of my totally awesome Bubba-3D game!"
 ```

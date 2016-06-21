@@ -55,7 +55,7 @@ We can now present all mappings defined:
 To make the game do anything we have to read the status of the user input and perform the appropriate actions. Once again we start by fetching the ```ControlsManager``` and from there we check the status.
 
     ControlsManager* cm = ControlsManager::getInstance();
-    ControlStatus* cs = cm->getStatus(TURN);
+    ControlStatus cs = cm->getStatus(TURN);
 
 The ```ControlStatus``` object contains information about all activators values. An activator is a device which produces input. Like the keyboard, joystick or mouse. The most common way to use the object is the function ```getValue()``` which returns the value furthest away from zero from any activator. For example if you have tilted a joystick axis a bit and press a keyboard button mapped to the same function, the keyboard value will be returned as it always produces the max or min value. The value returned will always be between -100 and 100. If the function is non-dual the value will be between 0 and 100. 
 
@@ -63,14 +63,14 @@ In a component which should control the ship we can use the status of the functi
 
     void IComponent::update(float dt){
         ControlsManager* cm = ControlsManager::getInstance();
-        ControlStatus* cs = cm->getStatus(TURN);
-        if(cs->isActive())
-            turnVehicle(dt*maxRotation*cs->getValue()/100.0f); //we devide by hundred to transform
+        ControlStatus cs = cm->getStatus(TURN);
+        if(cs.isActive())
+            turnVehicle(dt*maxRotation*cs.getValue()/100.0f); //we devide by hundred to transform
                                                                //the control-status value to percentages
 
         cs = cm->getStatus(ACELERATE);
-        if(cs->isActive())
-            accelerate(max(maxAcceleration,oldAcceleration+dt*maxAccelerationIncrement*cs->getValue()/100.0f));
+        if(cs.isActive())
+            accelerate(max(maxAcceleration,oldAcceleration+dt*maxAccelerationIncrement*cs.getValue()/100.0f));
         
         if(cm->getStatus(JUMP)->isActive())
             jump();

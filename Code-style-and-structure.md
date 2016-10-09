@@ -13,11 +13,10 @@ C++:
 * Use smart pointers instead of pointers.
 * `using namespace x` is not allowed at any level in the code. This leas to other files and easily makes the code ambiguous.
 
-### Classes
-#### Declaration
+### Declaration
 * Each class should have a separate .h and .cpp file. Declaring multiple classes in the same header file is not allowed.
 
-#### Constructors
+### Constructors
 For every new line, align the first parameter with the first parameter on the line above.
 This also applies to member definitions, with difference that the `:` should be placed such
 that the first member definition aligns with first parameter on the line above.
@@ -29,9 +28,32 @@ SomeLongClassName::SomeLongClassName(int argument1, int argument2, float argumen
     member3 = (argument3 + argument4) * argument5;
 }
 ```
-#### Functions
+### Functions
+When splitting the parameter listing over several lines:
+* Align the first parameter on each line with the first parameter of the previous line while.
+* Keep the `,` on the same line, that is do not prepend parameters on a new line with `,`.
+* Put the function block start bracket on a new line to give some distance between the function code and parameters.
+```cpp
+int SomeLongClassName::someFunction(int argument1, int argument2, float argument3,
+                                    float argument4, float argument5)
+{
+    // Code goes here ...
+}
+```
 
-#### Operators
+### If statements
+* Always use brackets
+* Return as soon as possible, use expressions to capture return cases:
+```cpp
+int function(int x) {
+    if (x < 5) {
+        return 5;
+    }
+    // Rest of the function code.
+}
+```
+
+### Operators
 
 Python
 ------

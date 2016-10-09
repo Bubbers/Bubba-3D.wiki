@@ -92,4 +92,4 @@ int fun() {
 Python
 ------
 * Follow PEP8
-* Keep all code python3 compatible, python 2 is approaching EOL.
+* Keep all code Python 3 compatible, Python 2.7 is approaching EOL. https://pythonclock.org/

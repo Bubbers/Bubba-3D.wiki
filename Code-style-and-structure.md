@@ -40,7 +40,7 @@ public:
 ### Header files
 If the `.h` file should be accessible from outside of Bubba3D, for instance from BubbaRogueFort, then the header file should be placed in the `includes` directory. If this is not the case, the `.h` file should be located in the same directory as the `.cpp` file that define it. In the case of the `.h` file representing an abstract interface then the `.h` file should be located in the same directory as the `.h` files that extends it.
 
-Note: Header files are strictly used for declarations. Besides constants and default values, no definitions are allowed in the header files.
+*Note: Header files are strictly used for declarations. Besides constants and default values, no definitions are allowed in the header files.*
 
 ### Constructors
 For every new line, align the first parameter with the first parameter on the line above.

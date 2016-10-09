@@ -1,5 +1,10 @@
-Code style for Bubba3D
-======================
+Code style and structure
+========================
+
+CMake
+-----
+* Use lower case letters on all functions.
+* Each `CMakeLists.txt` file should only manage files in the same directory and connections to subdirectories.
 
 C++:
 ----

@@ -12,4 +12,5 @@ Getting started using Bubba-3D
 
 Contributing and extending Bubba-3D
 -----------------------------------
-1. [Using and extending test suite](Using and extending test suite)
+1. [Code style and structure](Code style and structure)
+2. [Using and extending test suite](Using and extending test suite)

@@ -29,6 +29,9 @@ SomeLongClassName::SomeLongClassName(int argument1, int argument2, float argumen
     member3 = (argument3 + argument4) * argument5;
 }
 ```
+#### Functions
+
+#### Operators
 
 Python
 ------

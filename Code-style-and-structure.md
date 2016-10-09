@@ -10,6 +10,7 @@ C++:
 ----
 ### General
 * Keep all lines shorter than 100 characters.
+* Indentation is 4 spaces.
 * Use smart pointers instead of pointers.
 * `using namespace x` is not allowed at any level in the code. This leas to other files and easily makes the code ambiguous.
 
@@ -45,7 +46,7 @@ int SomeLongClassName::someFunction(int argument1, int argument2, float argument
 * Always use brackets
 * Return as soon as possible, use expressions to capture return cases:
 ```cpp
-int function(int x) {
+int fun(int x) {
     if (x < 5) {
         return 5;
     }
@@ -53,7 +54,19 @@ int function(int x) {
 }
 ```
 
-### Operators
+### Binary operators
+* Always have a whitespace before and after each operator
+* While splitting a line using operators, keep the first argument on the same line and align the operator on the new line with the first argument.
+```cpp
+int fun() {
+    float rotationAngle = 4.3f;
+    float rotationMagnitude = 10.0f;
+    int answerToTheUltimateQuestionOfLifeTheUniverseAndEverything = 42;
+
+    return someFunctionCall(rotationAngle * rotationMagnitude
+                            * answerToTheUltimateQuestionOfLifeTheUniverseAndEverything);
+}
+```
 
 Python
 ------

@@ -11,11 +11,32 @@ C++:
 ### General
 * Keep all lines shorter than 100 characters.
 * Indentation is 4 spaces.
+* Use modern C++.
 * Use smart pointers instead of pointers.
-* `using namespace x` is not allowed at any level in the code. This leas to other files and easily makes the code ambiguous.
+* `using namespace x` is not allowed at any level in the code as it leaks into other files and easily makes the code ambiguous.
+
+### Naming
+* Class names start with a upper case letter and then proceeds with camel case.
+* Variable names, function names and parameters all start with a lower case letter and then proceeds with camel case.
+* Constants are written in all upper case letters with `_` separation words.
+```cpp
+class Example {
+public:
+    Example();
+    virtual ~Example() = default;
+
+    int setFavoriteRoyality(std::string newFavoriteRoyality);
+
+    std::string favoriteRoyality = KNUGEN;
+
+    const std::string KNUGEN = "Carl XVI Gustaf";
+}
+```
 
 ### Declaration
 * Each class should have a separate .h and .cpp file. Declaring multiple classes in the same header file is not allowed.
+* Declation order per scope: Constructor, destructor, functions, variables, constants. See the 
+* Header files are strictly used for declarations. Besides constants and default values, no definitions are allowed in the header files.
 
 ### Constructors
 For every new line, align the first parameter with the first parameter on the line above.

@@ -27,9 +27,9 @@ public:
 
     int setFavoriteRoyality(std::string newFavoriteRoyality);
 
-    std::string favoriteRoyality = KNUGEN;
+    std::string favoriteRoyality = SWEDISH_KNUGEN;
 
-    const std::string KNUGEN = "Carl XVI Gustaf";
+    const std::string SWEDISH_KNUGEN = "Carl XVI Gustaf";
 }
 ```
 

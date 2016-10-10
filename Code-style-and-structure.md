@@ -7,8 +7,8 @@ CMake
 * Each `CMakeLists.txt` file should only manage files in the same directory and connections to subdirectories.
 * There shall be a `CMakeLists.txt` file in each directory that contains `.cpp` or `.h` files.
 
-C++:
-----
+C++
+---
 ### General
 * Keep all lines shorter than 100 characters.
 * Indentation is 4 spaces.

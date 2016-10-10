@@ -5,6 +5,7 @@ CMake
 -----
 * Use lower case letters on all functions.
 * Each `CMakeLists.txt` file should only manage files in the same directory and connections to subdirectories.
+* There shall be a `CMakeLists.txt` file in each directory that contains `.cpp` or `.h` files.
 
 C++:
 ----

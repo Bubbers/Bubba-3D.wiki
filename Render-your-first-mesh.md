@@ -1,3 +1,6 @@
+Rendering your first mesh
+=========================
+
 We begin with setting up a base structure with main method
 and some includes that we are going to use.
 ```cpp
@@ -19,21 +22,46 @@ const int SCREEN_WIDTH = 640;
 const int SCREEN_HEIGHT = 480;
 ```
 
-Setup of game camera
+Camera
+------
+Then we add a function for setting up the camera.
+The perspective camera works by capturing everything inside a pyramid
+starting at the camera position and the middle of the base residing in the
+"look-at" position. The width and height is defined by the field of view
+together with the aspect ratio.
 ```cpp
 Camera *camera;
 static const float3 UP_VECTOR = make_vector(0.0f, 1.0f, 0.0f);
-
 void setupCamera() {
   camera = new PerspectiveCamera(
-               make_vector(10.0f, 10.0f, 10.0f),
-               make_vector(0.0f, 0.0f, 0.0f),
-               UP_VECTOR, 45, float(SCREEN_WIDTH) / float(SCREEN_HEIGHT),
-               0.1f, 50000.0f);
+               make_vector(10.0f, 10.0f, 10.0f), // Camera position
+               make_vector(0.0f, 0.0f, 0.0f),    // Look-at
+               UP_VECTOR,                        // Reference vector
+               45,                               // Field of view in degrees
+               float(SCREEN_WIDTH) / float(SCREEN_HEIGHT), // aspect ratio
+               0.1f,                             // Near clip
+               50000.0f);                        // Far clip
 }
 ```
 
-Loading a player mesh
+Loading the mesh
+----------------
+In Bubba-3D everything bit of game logic and all rendering is done via `GameObject`s.
+`GameObject`s represent entities in the game that has a model matrix and `Component`s that
+execute things. Components are class instances with a specific purpose that are attached to
+`GameObject`s in order to give the `GameObject`s meaning. An example of such a `Component` is
+`StandardRenderer` which we will use in this tutorial to render our mesh.
+
+The constructor for `StandardRenderer` takes three parameters:
+1. The mesh that shall be renedered at the `GameObject`s position.
+2. A reference to the `GameObject` it will be attached to.
+3. A shader to use while rendering.
+
+When `StandardRenderer` is created and attached to the `GameObject`, player in this case, the
+`GameObject` is ready to be inserted into the scene. As the mesh will cast shadows we do this by
+calling `addShadowCaster( ... )` on the `Scene` object. If the mesh were transparent we would call
+`addTransparentObject( ... )` instead.
+
 ```cpp
 GameObject *player;
 Scene scene;
@@ -56,7 +84,10 @@ void loadMeshes() {
   scene.addShadowCaster(player);
 }
 ```
-Main and loop methods
+
+Main and loop functions
+-----------------------
+
 ```cpp
 void idle(float timeSinceStart,float timeSinceLastCall) {
 }

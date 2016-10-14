@@ -1,8 +1,12 @@
 Rendering your first mesh
 =========================
+This tutorial will go through all the steps of the code needed to load and render
+a mesh on a `GameObject`. [Setup game project with Bubba3D using CMake (Linux Debian)](Setup-game-project-with-Bubba3D-using-CMake) is considered a prerequisite for this tutorial. The code will not compile unless this is setup in advance.
 
-We begin with setting up a base structure with main method
-and some includes that we are going to use.
+Includes and constants
+----------------------
+We start off by including needed header files and defining
+some constants that we are going to use later in the code.
 ```cpp
 #include <GL/glew.h>
 #include <GL/freeglut.h>
@@ -87,26 +91,34 @@ void loadMeshes() {
 
 Main and loop functions
 -----------------------
-
+Finally we setup the main function which you may know is the starting point for the program.
+In the main function, we define the window and the renderer, setup callback functions for the
+different window events and call the loadMesh and setupCamera functions that we defined earlier.
 ```cpp
+// Called when not drawing
 void idle(float timeSinceStart,float timeSinceLastCall) {
 }
 
+// Called by the window mainloop
 void display(float timeSinceStart,float timeSinceLastCall) {
   renderer->drawScene(camera, &scene, timeSinceStart);
 }
 
+// Called when the window gets resized
 void resize(int newWidth, int newHeight) {
   renderer->resize(newWidth, newHeight);
 }
 
+// Called at start of the program
 int main(int argc, char *argv[]) {
   Window* win = new Window(SCREEN_WIDTH, SCREEN_HEIGHT, "Awesome Bubba-3D Game");
 
+  // Setup callbacks for window events
   win->setResizeMethod(resize);
   win->setIdleMethod(idle);
   win->setDisplayMethod(display);
 
+  // Create and initialize the Renderer
   renderer = new Renderer();
   renderer->initRenderer(SCREEN_WIDTH, SCREEN_HEIGHT);
 

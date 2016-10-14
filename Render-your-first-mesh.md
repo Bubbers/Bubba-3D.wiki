@@ -1,7 +1,8 @@
 Rendering your first mesh
 =========================
 This tutorial will go through all the steps of the code needed to load and render
-a mesh on a `GameObject`. [Setup game project with Bubba3D using CMake (Linux Debian)](Setup-game-project-with-Bubba3D-using-CMake) is considered a prerequisite for this tutorial. The code will not compile unless this is setup in advance.
+a mesh on a `GameObject`. [Setup game project with Bubba3D using CMake (Linux Debian)](Setup-game-project-with-Bubba3D-using-CMake) is a prerequisite for this tutorial. The code will not compile unless this is
+setup in advance.
 
 Includes and constants
 ----------------------
@@ -50,21 +51,21 @@ void setupCamera() {
 
 Loading the mesh
 ----------------
-In Bubba-3D everything bit of game logic and all rendering is done via `GameObject`s.
+In Bubba-3D every bit of game logic and all rendering is done via `GameObject`s.
 `GameObject`s represent entities in the game that has a model matrix and `Component`s that
 execute things. Components are class instances with a specific purpose that are attached to
 `GameObject`s in order to give the `GameObject`s meaning. An example of such a `Component` is
 `StandardRenderer` which we will use in this tutorial to render our mesh.
 
 The constructor for `StandardRenderer` takes three parameters:
+
 1. The mesh that shall be renedered at the `GameObject`s position.
 2. A reference to the `GameObject` it will be attached to.
 3. A shader to use while rendering.
 
 When `StandardRenderer` is created and attached to the `GameObject`, player in this case, the
-`GameObject` is ready to be inserted into the scene. As the mesh will cast shadows we do this by
-calling `addShadowCaster( ... )` on the `Scene` object. If the mesh were transparent we would call
-`addTransparentObject( ... )` instead.
+`GameObject` is ready to be inserted into the scene. As the mesh will cast shadows, we add the
+`GameObject` to the scene by calling `addShadowCaster( ... )` on the `Scene` object. If the mesh were transparent we would call `addTransparentObject( ... )` instead.
 
 ```cpp
 GameObject *player;

@@ -1,5 +1,3 @@
-Rendering your first mesh
-=========================
 This tutorial will go through all the steps of the code needed to load and render
 a mesh on a `GameObject`. [Setup game project with Bubba3D using CMake](Setup-game-project-with-Bubba3D-using-CMake) is a prerequisite for this tutorial. The code will not compile unless this is setup in advance.
 

@@ -15,6 +15,8 @@ in the three dimensional game world and a vector of `Component`s. The `Component
 purpose and function. Without them, the `GameObject` can not interfere with nor be seen by the rest of game world.
 For instance, in the [Render your first mesh](Render your first mesh) the component `StandardRender` is used to have the mesh rendered at the position of the `GameObject`. If we wanted to make the mesh move we would add a Component that updates the `GameObject`s position.
 
+Call structure
+--------------
 Mechanically all this logic is performed by calling `update( ... )` and `render( ... )` on each `GameObject` in the scene
 each frame. Each `GameObject` will then call `update( ... )` of each of its Components. A `GameObject` can only have one `RenderComponent` and as such only that component will be called with render( ... ).
 

@@ -1,5 +1,3 @@
-GameObjects and Components
-==========================
 It is time to delve into what GameObjects and Components actually are.
 So far they have been used to handle our mesh, but no explanation to what
 there purpose is has been given. This together with the concept of Components

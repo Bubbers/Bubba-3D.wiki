@@ -95,6 +95,7 @@ different window events and call the loadMesh and setupCamera functions that we 
 ```cpp
 // Called when not drawing
 void idle(float timeSinceStart,float timeSinceLastCall) {
+ scene.update(timeSinceLastCall, {});
 }
 
 // Called by the window mainloop

@@ -73,12 +73,12 @@ void loadMeshes() {
   std::shared_ptr<ShaderProgram> standardShader = ResourceManager::loadAndFetchShaderProgram(SIMPLE_SHADER_NAME, "", "");
 
   /* Load player mesh and attach it to the player GameObject */
-  Mesh *playerMesh = ResourceManager::loadAndFetchMesh("../meshes/player.obj");
+  std::shared_ptr<Mesh> playerMesh = ResourceManager::loadAndFetchMesh("../meshes/player.obj");
                                             // references are from the the build folder
 
   player = new GameObject(playerMesh);
   player->setLocation(make_vector(0.0f, 0.0f, 0.0f));
-  StandardRenderer* stdrenderer = new StandardRenderer(playerMesh, player, standardShader);
+  StandardRenderer* stdrenderer = new StandardRenderer(playerMesh, standardShader);
   player->addRenderComponent(stdrenderer);
   player->setDynamic(true);
 

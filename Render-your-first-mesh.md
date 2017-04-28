@@ -70,7 +70,7 @@ Scene scene;
 
 void loadMeshes() {
   /* Shader setup done once for all meshes that use it */
-  ShaderProgram* standardShader = ResourceManager::getShader(SIMPLE_SHADER_NAME);
+  std::shared_ptr<ShaderProgram> standardShader = ResourceManager::loadAndFetchShaderProgram(SIMPLE_SHADER_NAME, "", "");
 
   /* Load player mesh and attach it to the player GameObject */
   Mesh *playerMesh = ResourceManager::loadAndFetchMesh("../meshes/player.obj");

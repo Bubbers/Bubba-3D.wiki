@@ -65,7 +65,7 @@ When `StandardRenderer` is created and attached to the `GameObject`, player in t
 `GameObject` to the scene by calling `addShadowCaster( ... )` on the `Scene` object. If the mesh were transparent we would call `addTransparentObject( ... )` instead.
 
 ```cpp
-GameObject *player;
+std::shared_ptr<GameObject> player;
 Scene scene;
 
 void loadMeshes() {
@@ -76,8 +76,8 @@ void loadMeshes() {
   std::shared_ptr<Mesh> playerMesh = ResourceManager::loadAndFetchMesh("../meshes/player.obj");
                                             // references are from the the build folder
 
-  player = new GameObject(playerMesh);
-  player->setLocation(make_vector(0.0f, 0.0f, 0.0f));
+  player = std::make_shared<GameObject>(playerMesh);
+  player->setLocation(chag::make_vector(0.0f, 0.0f, 0.0f));
   StandardRenderer* stdrenderer = new StandardRenderer(playerMesh, standardShader);
   player->addRenderComponent(stdrenderer);
   player->setDynamic(true);

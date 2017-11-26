@@ -33,11 +33,11 @@ starting at the camera position and the middle of the base residing in the
 together with the aspect ratio.
 ```cpp
 Camera *camera;
-static const float3 UP_VECTOR = make_vector(0.0f, 1.0f, 0.0f);
+static const chag::float3 UP_VECTOR = chag::make_vector(0.0f, 1.0f, 0.0f);
 void setupCamera() {
   camera = new PerspectiveCamera(
-               make_vector(10.0f, 10.0f, 10.0f), // Camera position
-               make_vector(0.0f, 0.0f, 0.0f),    // Look-at
+               chag::make_vector(10.0f, 10.0f, 10.0f), // Camera position
+               chag::make_vector(0.0f, 0.0f, 0.0f),    // Look-at
                UP_VECTOR,                        // Reference vector
                45,                               // Field of view in degrees
                float(SCREEN_WIDTH) / float(SCREEN_HEIGHT), // aspect ratio

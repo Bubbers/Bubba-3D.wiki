@@ -87,6 +87,22 @@ void loadMeshes() {
 }
 ```
 
+Lights
+------
+We also need some lighting in the scene, otherwise all rendered objects will be pitch black.
+There are several different types of lights, but for now lets add a simple directional light to the scene.
+```cpp
+void loadLights() {
+    std::shared_ptr<DirectionalLight> directionalLight = std::make_shared<DirectionalLight>();
+    directionalLight->diffuseColor= chag::make_vector(0.50f,0.50f,0.50f);
+    directionalLight->specularColor= chag::make_vector(0.050f,0.050f,0.050f);
+    directionalLight->ambientColor= chag::make_vector(0.500f,0.500f,0.500f);
+
+    directionalLight->direction= -chag::make_vector(0.0f,-10.0f,10.0f);
+    scene.directionalLight = directionalLight;
+}
+```
+
 Main and loop functions
 -----------------------
 Finally we setup the main function which you may know is the starting point for the program.
@@ -122,6 +138,7 @@ int main(int argc, char *argv[]) {
   renderer->initRenderer(SCREEN_WIDTH, SCREEN_HEIGHT);
 
   loadMeshes();
+  loadLights()
   setupCamera();
 
   win->start(60);
